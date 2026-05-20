@@ -1,0 +1,201 @@
+/* Mind-Blowing Time Portal CSS */
+body, html {
+  margin: 0; padding: 0;
+  width: 100%; height: 100%;
+  background: #020105;
+  overflow: hidden;
+  font-family: var(--font-body), sans-serif;
+}
+
+/* ─── COSMIC NEBULA BACKGROUND ───────────────────────────────────────────── */
+.cosmic-bg {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -10;
+  background: #05010a;
+}
+
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: floatNebula 10s ease-in-out infinite alternate;
+}
+.nebula-1 {
+  top: -10%; left: -10%; width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(255, 0, 128, 0.25), transparent 70%);
+}
+.nebula-2 {
+  bottom: -10%; right: -10%; width: 60vw; height: 60vw;
+  background: radial-gradient(circle, rgba(0, 200, 255, 0.2), transparent 70%);
+  animation-delay: -5s;
+}
+
+@keyframes floatNebula {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.2) translate(50px, -50px); }
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────────────────────── */
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.header-text { text-align: center; color: #fff; z-index: 10; }
+.header-text h2 { 
+  font-family: var(--font-title);
+  font-size: 2.5rem; 
+  margin: 0; 
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.5); 
+}
+.header-text p { 
+  color: #ffb3d9; 
+  letter-spacing: 2px; 
+  text-transform: uppercase; 
+  font-size: 0.9rem; 
+  margin-top: 10px;
+}
+
+/* ─── THE ARC REACTOR TIME PORTAL ────────────────────────────────────────── */
+.time-portal-wrapper {
+  perspective: 1500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+  width: 100%;
+  max-width: 600px;
+}
+
+.time-portal {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  aspect-ratio: 1/1;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out; /* Super smooth 3D parallax tracking */
+  display: flex; justify-content: center; align-items: center;
+  border-radius: 50%;
+  box-shadow: 0 0 50px rgba(255, 0, 127, 0.1), inset 0 0 50px rgba(0, 255, 255, 0.05);
+}
+
+.portal-rings {
+  position: absolute;
+  width: 100%; height: 100%;
+  transform: rotate(-90deg); /* Start rings at 12 o'clock */
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-width: 6;
+}
+.ring-progress {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear; /* Smooth ticking */
+}
+
+/* Mathematical circumferences for r=180, 210, 240 */
+.hour-ring { stroke: #ffd700; filter: drop-shadow(0 0 15px #ffd700); stroke-dasharray: 1131; stroke-dashoffset: 1131; }
+.min-ring { stroke: #ff007f; filter: drop-shadow(0 0 15px #ff007f); stroke-dasharray: 1320; stroke-dashoffset: 1320; }
+.sec-ring { stroke: #00ffff; filter: drop-shadow(0 0 15px #00ffff); stroke-dasharray: 1508; stroke-dashoffset: 1508; }
+
+
+/* ─── HOLOGRAPHIC PORTAL CORE ────────────────────────────────────────────── */
+.portal-core {
+  position: absolute;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+  z-index: 10;
+  pointer-events: none;
+  transform: translateZ(30px); /* Pops out in 3D */
+}
+
+.days-val {
+  font-family: var(--font-title);
+  font-size: 7rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 30px #ff007f, 0 0 60px rgba(255, 0, 128, 0.8), 0 0 10px #fff;
+  line-height: 1;
+  display: inline-block;
+  transition: transform 0.1s ease-out; /* The heartbeat pulse */
+}
+
+.days-label {
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 5px;
+  color: #ff99cc;
+  margin-top: 10px;
+  text-shadow: 0 0 15px #ff99cc;
+}
+
+.sub-time {
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px 25px;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.time-block { display: flex; flex-direction: column; align-items: center; }
+.time-block .val { font-size: 1.6rem; font-weight: bold; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+.time-block .lbl { font-size: 0.65rem; color: #ffb3d9; letter-spacing: 2px; margin-top: 2px; }
+.dot { color: rgba(255, 255, 255, 0.3); align-self: center; font-size: 1.5rem; margin-top: -10px; }
+
+
+/* ─── FOOTER & BUTTON ────────────────────────────────────────────────────── */
+.footer-text { text-align: center; z-index: 10; margin-bottom: 20px; }
+.romantic-quote { 
+  font-family: var(--font-handwritten); 
+  font-size: 2.5rem; 
+  color: #fff; 
+  margin-bottom: 25px; 
+  text-shadow: 0 0 15px rgba(255, 100, 180, 0.8); 
+}
+
+.premium-btn {
+  background: rgba(255, 0, 127, 0.1);
+  border: 1px solid rgba(255, 100, 180, 0.5);
+  color: #fff;
+  padding: 15px 40px;
+  border-radius: 50px;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+.premium-btn:hover { 
+  background: rgba(255, 0, 127, 0.3); 
+  box-shadow: 0 0 30px rgba(255, 0, 127, 0.6); 
+  transform: translateY(-2px);
+}
+
+/* ─── MOBILE RESPONSIVENESS ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .time-portal { max-width: 320px; }
+  .days-val { font-size: 5rem; }
+  .days-label { font-size: 0.8rem; letter-spacing: 3px; }
+  .sub-time { gap: 10px; padding: 10px 15px; }
+  .time-block .val { font-size: 1.2rem; }
+  .header-text h2 { font-size: 1.8rem; }
+  .romantic-quote { font-size: 2rem; }
+}

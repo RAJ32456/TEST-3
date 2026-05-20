@@ -1,0 +1,143 @@
+/* Emotional Loading Scene CSS - Premium Mobile Optimized */
+
+.romantic-loader-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Central glowing aura */
+.romantic-loader-container::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60vmin; height: 60vmin;
+  background: radial-gradient(circle, var(--theme-accent-glow) 0%, transparent 65%);
+  filter: blur(50px);
+  z-index: -1;
+  animation: pulseAura 5s ease-in-out infinite alternate;
+}
+@keyframes pulseAura {
+  0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.3; }
+  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.7; }
+}
+
+/* Emotion Text */
+.emotion-text-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(25px, 6vh, 50px);
+  width: 85%;
+  max-width: 600px;
+  min-height: 60px;
+}
+
+.emotion-text {
+  font-family: var(--font-handwritten);
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  color: #fff;
+  text-align: center;
+  letter-spacing: 1px;
+  text-shadow: 0 0 20px var(--theme-accent-glow);
+  opacity: 0;
+  transform: translateY(15px);
+  filter: blur(8px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.emotion-text.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+.emotion-text.fade-out { opacity: 0; transform: translateY(-15px); filter: blur(8px); }
+
+/* ─── PREMIUM CIRCULAR PROGRESS (replaces ugly bar) ──────────────────────── */
+.premium-progress-wrapper {
+  position: relative;
+  width: clamp(120px, 30vmin, 180px);
+  height: clamp(120px, 30vmin, 180px);
+  margin-bottom: clamp(20px, 4vh, 40px);
+  opacity: 0;
+  animation: revealUp 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.5s;
+}
+
+/* Hide old track */
+.premium-progress-track { display: none; }
+
+/* SVG Circle will be injected by JS */
+.progress-ring {
+  width: 100%; height: 100%;
+  transform: rotate(-90deg);
+}
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 4;
+}
+.progress-ring-fill {
+  fill: none;
+  stroke: url(#progressGradient);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.15s ease;
+  filter: drop-shadow(0 0 8px var(--theme-accent-glow));
+}
+
+/* Center percent text */
+.progress-center-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 20px var(--theme-accent-glow);
+}
+
+/* Outer glow ring pulse */
+.progress-glow-ring {
+  position: absolute;
+  top: -5px; left: -5px; right: -5px; bottom: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 77, 141, 0.15);
+  animation: ringPulse 3s ease-in-out infinite;
+}
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.08); opacity: 0.6; }
+}
+
+/* Status text labels */
+.status-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  width: 85%;
+  max-width: 400px;
+  font-family: var(--font-title);
+  font-size: clamp(0.7rem, 2.5vw, 0.95rem);
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 300;
+  opacity: 0;
+  animation: revealUp 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.8s;
+}
+
+.loading-label { transition: opacity 0.5s ease; }
+.loading-percent {
+  color: #fff;
+  font-weight: 500;
+  text-shadow: 0 0 15px var(--theme-accent-glow);
+  display: none; /* Hidden since we show % inside circle now */
+}
+
+@keyframes revealUp {
+  0% { opacity: 0; transform: translateY(20px); filter: blur(5px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}

@@ -1,0 +1,247 @@
+/* Ultra Premium Cinematic Memories CSS */
+
+body, html {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: #020101; /* Pitch black start */
+  overflow: hidden;
+  font-family: var(--font-body), sans-serif;
+}
+
+/* ─── AMBIENT BACKGROUND ─────────────────────────────────────────────────── */
+.memory-bg {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at 50% 60%, #3a150c 0%, #05010a 100%);
+  opacity: 0; 
+  transition: opacity 4s ease; 
+  z-index: -10;
+}
+.memory-bg.show { opacity: 1; }
+
+.memories-container {
+  display: flex; justify-content: center; align-items: center;
+  width: 100%; height: 100%; position: relative;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ─── THE MAGICAL SPARK & RIPPLE ─────────────────────────────────────────── */
+.golden-spark {
+  position: absolute;
+  top: -100px; left: 50%;
+  width: 4px; height: 40px;
+  background: #fff;
+  box-shadow: 0 0 20px 10px #ffd700, 0 0 40px 20px #ff99cc;
+  border-radius: 50px;
+  opacity: 0;
+  z-index: 50;
+}
+.golden-spark.fall {
+  animation: sparkFall 1.2s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+}
+@keyframes sparkFall {
+  0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, 55vh) scale(0.2); opacity: 0; }
+}
+
+.golden-ripple {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 10px; height: 10px;
+  background: transparent;
+  border: 4px solid #ffd700;
+  box-shadow: 0 0 40px #ffd700, inset 0 0 20px #ffd700;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  z-index: 49;
+}
+.golden-ripple.expand {
+  animation: rippleExpand 1.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+@keyframes rippleExpand {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; border-width: 15px; }
+  100% { transform: translate(-50%, -50%) scale(60); opacity: 0; border-width: 1px; }
+}
+
+/* ─── SEQUENTIAL TEXT ENTRY (BLUR TO SHARP) ──────────────────────────────── */
+.sequence-text {
+  position: absolute;
+  font-family: var(--font-title);
+  font-size: 2.8rem;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 10px #ff99cc;
+  opacity: 0;
+  filter: blur(25px);
+  transform: scale(1.5);
+  transition: opacity 1.5s ease, filter 1.5s ease, transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+  max-width: 80%;
+  z-index: 40;
+}
+
+.sequence-text.show {
+  opacity: 1; 
+  filter: blur(0px);
+  transform: scale(1);
+}
+
+.sequence-text.hide {
+  opacity: 0; 
+  filter: blur(20px);
+  transform: scale(0.8);
+}
+
+/* ─── THE CINEMATIC MEMORY FRAME (3D FLIP) ───────────────────────────────── */
+.memory-frame-wrapper {
+  perspective: 2000px; /* Deep 3D space */
+  display: flex; flex-direction: column; align-items: center;
+  z-index: 10;
+  width: 100%;
+}
+
+.god-rays {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 200vw; height: 200vh;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(255, 215, 0, 0.15) 0deg 8deg,
+    transparent 8deg 18deg
+  );
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  z-index: -1;
+  -webkit-mask-image: radial-gradient(circle, black 20%, transparent 60%);
+}
+.god-rays.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  animation: spinRays 30s linear infinite;
+  transition: transform 3s ease, opacity 3s ease;
+}
+@keyframes spinRays { 100% { transform: translate(-50%, -50%) scale(1) rotate(360deg); } }
+
+.memory-frame {
+  position: relative;
+  width: 90vw; 
+  max-width: 480px;
+  aspect-ratio: 4/5; 
+  border-radius: 20px;
+  background: #000;
+  box-shadow: 0 40px 80px rgba(0,0,0,1), 0 0 60px rgba(255, 150, 50, 0.4); 
+  overflow: hidden; 
+  
+  /* 3D Starting State */
+  transform-style: preserve-3d;
+  transform: rotateX(-90deg) scale(0.5); /* Flat and tiny */
+  opacity: 0;
+  transition: transform 3s cubic-bezier(0.15, 1, 0.2, 1), opacity 2s ease;
+}
+
+.memory-frame.reveal {
+  transform: rotateX(0deg) scale(1);
+  opacity: 1;
+}
+
+.memory-frame::after {
+  content: ''; 
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  border: 2px solid rgba(255, 200, 100, 0.5);
+  border-radius: 20px; 
+  pointer-events: none;
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.8);
+}
+
+.memory-img {
+  width: 100%; height: 100%; 
+  object-fit: cover;
+  transform: scale(1.4); /* Deep Ken Burns start */
+  transition: transform 15s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.memory-frame.reveal .memory-img {
+  transform: scale(1);
+}
+
+/* Glass Sweep Reflection */
+.glass-reflection {
+  position: absolute;
+  top: 0; left: -150%;
+  width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: skewX(-25deg);
+  pointer-events: none;
+  z-index: 5;
+}
+.memory-frame.reveal .glass-reflection {
+  animation: glassSweep 2.5s ease 1s forwards; /* Starts 1s after flip */
+}
+@keyframes glassSweep {
+  0% { left: -150%; }
+  100% { left: 200%; }
+}
+
+/* ─── TEXT & BUTTONS ─────────────────────────────────────────────────────── */
+.memory-caption {
+  font-family: var(--font-handwritten);
+  font-size: 3.5rem;
+  color: #ffdfba; 
+  margin-top: 25px;
+  margin-bottom: 5px;
+  text-shadow: 0 0 25px rgba(255, 150, 50, 0.6);
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 2s ease, transform 2s ease; 
+}
+.memory-caption.show {
+  opacity: 1; transform: translateY(0);
+}
+
+.premium-btn {
+  margin-top: 20px;
+  background: linear-gradient(135deg, rgba(255, 100, 50, 0.8), rgba(200, 50, 100, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 15px 45px;
+  border-radius: 50px;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  box-shadow: 0 10px 30px rgba(255, 100, 50, 0.3);
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.3s ease, opacity 2s ease; 
+  backdrop-filter: blur(5px);
+}
+.premium-btn.show { opacity: 1; }
+.premium-btn:hover { transform: scale(1.05); box-shadow: 0 15px 40px rgba(255, 100, 50, 0.6); }
+
+/* ─── MAGICAL EMBERS PARTICLES ───────────────────────────────────────────── */
+#particles-container { 
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+  z-index: -5; pointer-events: none;
+}
+.ember-particle {
+  position: absolute; 
+  border-radius: 50%;
+  background: #ffb347;
+  box-shadow: 0 0 15px #ffb347, 0 0 30px #ff6b6b;
+  animation: floatEmber linear forwards;
+  opacity: 0;
+}
+
+@keyframes floatEmber {
+  0% { transform: translateY(10vh) scale(0.5) translateX(0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(-100%) scale(1.5) translateX(100px); opacity: 0; }
+}
+
+/* ─── MOBILE RESPONSIVENESS ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sequence-text { font-size: 2rem; }
+  .memory-frame { max-width: 90vw; }
+  .memory-caption { font-size: 2.8rem; }
+  .premium-btn { padding: 12px 35px; font-size: 1rem; }
+}

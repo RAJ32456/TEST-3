@@ -1,0 +1,312 @@
+/* Ultra Premium Realistic Conclusion CSS - V3 */
+
+body, html {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: #020202;
+  overflow: hidden;
+  font-family: var(--font-body), sans-serif;
+  perspective: 2500px;
+}
+
+/* ─── REALISTIC AMBIENT SPOTLIGHT ────────────────────────────────────────── */
+.ambient-spotlight {
+  position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
+  width: 150vw; height: 150vh;
+  background: radial-gradient(ellipse at top center, rgba(255, 215, 0, 0.08) 0%, rgba(0,0,0,0) 70%);
+  opacity: 0; transition: opacity 4s ease; pointer-events: none; z-index: 1;
+}
+.ambient-spotlight.show { opacity: 1; }
+
+
+/* ─── CINEMATIC GOLDEN DROP & RIPPLE INTRO ───────────────────────────────── */
+.cinematic-intro {
+  position: absolute; width: 100%; height: 100%;
+  display: flex; justify-content: center; align-items: center; z-index: 10;
+}
+.golden-drop {
+  position: absolute; top: -100px; width: 6px; height: 50px;
+  background: #fff; box-shadow: 0 0 25px 10px #ffcc00, 0 0 50px 20px rgba(255, 204, 0, 0.5);
+  border-radius: 50px; opacity: 0;
+}
+.golden-drop.drop { animation: dropAnim 1.5s cubic-bezier(0.8, 0, 0.2, 1) forwards; }
+@keyframes dropAnim {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(55vh) scale(0.2); opacity: 0; }
+}
+
+.liquid-ripple {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  border: 4px solid rgba(255, 215, 0, 0.8);
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.6), inset 0 0 30px rgba(255, 215, 0, 0.5);
+  transform: scale(0) rotateX(75deg); opacity: 0; top: 50%;
+}
+.liquid-ripple.ripple { animation: rippleAnim 2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; }
+@keyframes rippleAnim {
+  0% { transform: scale(0) rotateX(75deg); opacity: 1; border-width: 15px; }
+  100% { transform: scale(150) rotateX(75deg); opacity: 0; border-width: 1px; }
+}
+
+/* ─── 3D TEXT RISE ───────────────────────────────────────────────────────── */
+.text-3d-container { position: absolute; width: 100%; text-align: center; perspective: 1000px; }
+.intro-line {
+  position: absolute; top: 50%; left: 50%; width: 100%;
+  transform: translate(-50%, -50%) rotateX(-90deg);
+  transform-origin: bottom;
+  font-family: var(--font-title); font-size: 3.5rem; color: #fff;
+  text-shadow: 0 20px 40px rgba(255, 215, 0, 0.5), 0 0 15px #ffcc00;
+  opacity: 0;
+  transition: transform 2s cubic-bezier(0.2, 1, 0.3, 1), opacity 1.5s ease;
+  margin: 0; pointer-events: none;
+}
+.intro-line.rise { opacity: 1; transform: translate(-50%, -50%) rotateX(0deg); letter-spacing: 2px; }
+.intro-line.fade { opacity: 0; transform: translate(-50%, -100%) rotateX(45deg); filter: blur(20px); }
+
+
+/* ─── THE OBSIDIAN CARD ──────────────────────────────────────────────────── */
+.obsidian-letter-wrapper {
+  position: absolute; width: 100%; height: 100%;
+  display: flex; justify-content: center; align-items: center;
+  z-index: 20; transform-style: preserve-3d;
+  opacity: 0; pointer-events: none;
+  transform: translateZ(-1500px) rotateX(45deg);
+  transition: all 3s cubic-bezier(0.15, 1, 0.3, 1);
+}
+.obsidian-letter-wrapper.reveal {
+  opacity: 1; pointer-events: all;
+  transform: translateZ(0px) rotateX(0deg);
+}
+
+.obsidian-card {
+  position: relative; width: 90%; max-width: 750px; padding: 60px 50px;
+  background: linear-gradient(135deg, rgba(20,20,20,0.9), rgba(5,5,5,0.95));
+  border-radius: 25px;
+  box-shadow: 0 50px 100px rgba(0,0,0,1), inset 0 2px 2px rgba(255,255,255,0.15), inset 0 -2px 5px rgba(0,0,0,0.8);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  overflow: hidden; backdrop-filter: blur(20px);
+  margin-bottom: 12vh;
+}
+
+.holographic-glare {
+  position: absolute; top: -150%; left: -150%; width: 400%; height: 400%;
+  background: conic-gradient(from 180deg at 50% 50%, transparent 0deg, rgba(255, 215, 0, 0.05) 90deg, rgba(255, 255, 255, 0.2) 180deg, rgba(255, 215, 0, 0.05) 270deg, transparent 360deg);
+  pointer-events: none; z-index: 5; transition: transform 0.2s ease-out; mix-blend-mode: overlay;
+}
+
+.shimmer-text {
+  font-family: var(--font-handwritten); font-size: 5.5rem; margin: 0 0 30px 0; text-align: center;
+  background: linear-gradient(90deg, #aa771c, #ffd700, #fff8dc, #ffd700, #aa771c);
+  background-size: 200% auto; color: transparent;
+  -webkit-background-clip: text; background-clip: text;
+  animation: shineFoil 4s linear infinite;
+  filter: drop-shadow(0 5px 15px rgba(255, 215, 0, 0.2));
+}
+@keyframes shineFoil { to { background-position: 200% center; } }
+
+.letter-body { position: relative; z-index: 10; text-align: center; }
+.letter-body p { font-size: 1.4rem; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 25px; }
+.word-span {
+  opacity: 0; transform: translateY(15px) scale(0.95); display: inline-block;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 1, 0.3, 1); margin-right: 6px;
+}
+.word-span.show { opacity: 1; transform: translateY(0) scale(1); }
+.highlight-text .word-span { color: #ffd700; font-family: var(--font-title); font-size: 1.6rem; text-shadow: 0 0 15px rgba(255, 215, 0, 0.4); }
+
+
+/* ─── EXTERNAL FLOATING BUTTONS ──────────────────────────────────────────── */
+.external-buttons {
+  position: absolute; bottom: 8%; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 30px; justify-content: center;
+  z-index: 100; opacity: 0; pointer-events: none; transition: opacity 2s ease;
+}
+.external-buttons.show { opacity: 1; pointer-events: auto; animation: floatBtns 4s ease-in-out infinite alternate; }
+@keyframes floatBtns { 100% { transform: translateX(-50%) translateY(-12px); } }
+
+.btn-primary, .btn-secondary {
+  position: relative; padding: 18px 45px; border-radius: 50px;
+  font-family: var(--font-title); font-size: 1.3rem; cursor: pointer;
+  border: none; overflow: hidden; outline: none; transition: all 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+}
+.btn-primary { background: #000; color: #fff; border: 1px solid rgba(255, 215, 0, 0.4); box-shadow: 0 10px 20px rgba(255, 215, 0, 0.1); }
+.btn-primary .btn-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #b8860b, #ffd700); opacity: 0; transition: opacity 0.4s ease; z-index: 0; }
+.btn-primary:hover .btn-bg { opacity: 1; }
+.btn-primary .btn-text { position: relative; z-index: 1; }
+.btn-primary:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 20px 40px rgba(255, 215, 0, 0.6); }
+.btn-secondary { background: rgba(255,255,255,0.05); color: #aaa; border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(10px); }
+.btn-secondary:hover { background: rgba(255,255,255,0.15); color: #fff; transform: translateY(-3px) scale(1.05); }
+
+
+/* ─── DUST PARTICLES ─────────────────────────────────────────────────────── */
+.particle-void { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.dust { position: absolute; background: #ffcc00; border-radius: 50%; opacity: 0; filter: blur(3px); animation: floatDust linear infinite forwards; }
+@keyframes floatDust { 0% { transform: translateY(100%) scale(0.5); opacity: 0; } 30% { opacity: 0.5; } 70% { opacity: 0.5; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════ */
+/* THE ULTIMATE FORGIVENESS CINEMATIC SEQUENCE                               */
+/* ═══════════════════════════════════════════════════════════════════════════ */
+
+.forgive-sequence {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 200; pointer-events: none; opacity: 0;
+}
+.forgive-sequence.active { opacity: 1; pointer-events: all; }
+
+/* Phase 1: White Flash */
+.white-flash {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: #fff; z-index: 210; opacity: 0;
+}
+.white-flash.flash {
+  animation: flashBang 2.5s ease forwards;
+}
+@keyframes flashBang {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  100% { opacity: 0; background: #000; }
+}
+
+/* Phase 2: Emotional Messages */
+.forgive-msg {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  font-family: var(--font-title); font-size: 3rem; color: #fff;
+  text-align: center; white-space: nowrap;
+  text-shadow: 0 0 40px rgba(255, 100, 150, 0.8), 0 0 15px rgba(255, 50, 100, 0.6);
+  opacity: 0; z-index: 220;
+  transition: opacity 1.5s ease, transform 2s cubic-bezier(0.2, 1, 0.3, 1), filter 1.5s ease;
+}
+.forgive-msg.show {
+  opacity: 1; transform: translate(-50%, -50%) scale(1); letter-spacing: 3px;
+}
+.forgive-msg.hide {
+  opacity: 0; transform: translate(-50%, -50%) scale(1.3); filter: blur(25px); letter-spacing: 10px;
+}
+.forgive-msg.big-msg {
+  font-size: 6rem;
+  font-family: var(--font-handwritten);
+  background: linear-gradient(90deg, #ff4d6d, #ffd700, #ff4d6d);
+  background-size: 200% auto; color: transparent;
+  -webkit-background-clip: text; background-clip: text;
+  animation: shineFoil 3s linear infinite;
+  filter: drop-shadow(0 0 30px rgba(255, 77, 109, 0.6));
+}
+.forgive-msg.big-msg.show {
+  animation: shineFoil 3s linear infinite, pulsePromise 2s ease-in-out infinite alternate;
+}
+@keyframes pulsePromise {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  100% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+
+/* Phase 3: The Grand Finale Card */
+.finale-card-wrapper {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  display: flex; justify-content: center; align-items: center;
+  z-index: 230; perspective: 2000px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 2s ease;
+}
+.finale-card-wrapper.show { opacity: 1; pointer-events: all; }
+
+.finale-card {
+  position: relative; width: 90%; max-width: 650px;
+  padding: 60px 50px; text-align: center;
+  background: linear-gradient(145deg, rgba(30, 5, 15, 0.95), rgba(10, 0, 5, 0.98));
+  border: 1px solid rgba(255, 77, 109, 0.4);
+  border-radius: 30px;
+  box-shadow:
+    0 0 80px rgba(255, 77, 109, 0.15),
+    0 60px 120px rgba(0,0,0,1),
+    inset 0 1px 1px rgba(255, 200, 200, 0.2),
+    inset 0 -2px 5px rgba(0,0,0,0.8);
+  backdrop-filter: blur(30px);
+  transform: rotateX(-20deg) scale(0.8) translateY(100px);
+  transition: transform 3s cubic-bezier(0.15, 1, 0.2, 1);
+}
+.finale-card-wrapper.show .finale-card {
+  transform: rotateX(0deg) scale(1) translateY(0);
+}
+
+.finale-glow {
+  position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+  border-radius: 32px; z-index: -1;
+  background: linear-gradient(45deg, #ff4d6d, #ffd700, #ff4d6d, #ffd700);
+  background-size: 300% 300%;
+  animation: glowRotate 4s ease infinite;
+  opacity: 0.4; filter: blur(15px);
+}
+@keyframes glowRotate { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+.finale-title { margin-bottom: 20px; font-size: 5rem; }
+.finale-divider {
+  width: 60%; height: 2px; margin: 0 auto 30px;
+  background: linear-gradient(90deg, transparent, #ffd700, transparent);
+  opacity: 0; transform: scaleX(0);
+  transition: transform 2s ease 1s, opacity 1.5s ease 1s;
+}
+.finale-card-wrapper.show .finale-divider { opacity: 1; transform: scaleX(1); }
+
+.finale-body {
+  font-size: 1.5rem; color: rgba(255,255,255,0.85); line-height: 1.8; margin-bottom: 15px;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+.finale-body.show { opacity: 1; transform: translateY(0); }
+.highlight-final {
+  font-family: var(--font-handwritten); font-size: 2.2rem; color: #ffb3c6;
+  text-shadow: 0 0 20px rgba(255, 100, 150, 0.5);
+  margin-top: 30px;
+}
+
+/* VFX Canvas & Premium Soft Bokeh Falling Items */
+#vfx-canvas { position: absolute; top:0; left:0; width:100%; height:100%; overflow:hidden; z-index: 5; pointer-events: none; }
+.vfx-item { 
+  position: absolute; 
+  animation: fallItem linear forwards; 
+  opacity: 0; 
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255, 77, 109, 0.25));
+}
+@keyframes fallItem {
+  0% { transform: translateY(-10vh) rotate(0deg) scale(0.6); opacity: 0; filter: blur(2px); }
+  15% { opacity: 0.35; filter: blur(0); }
+  85% { opacity: 0.35; filter: blur(0); }
+  100% { transform: translateY(110vh) rotate(120deg) scale(0.85); opacity: 0; filter: blur(3px); }
+}
+
+
+/* ─── GUSSA SCREEN ───────────────────────────────────────────────────────── */
+.gussa-screen {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  z-index: 200; opacity: 0; pointer-events: none; transition: opacity 2s ease;
+  background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+}
+.gussa-screen.show { opacity: 1; pointer-events: all; }
+.gussa-title { margin: 0; z-index: 10; font-size: 5rem; }
+.gussa-subtitle {
+  font-family: var(--font-title); font-size: 1.8rem; color: rgba(255,255,255,0.8); z-index: 10; margin-top: 15px;
+  line-height: 1.5; padding: 0 20px;
+}
+#gussa-vfx { position: absolute; top:0; left:0; width:100%; height:100%; overflow:hidden; z-index:1; pointer-events: none; }
+
+
+/* ─── MOBILE RESPONSIVENESS ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .intro-line { font-size: 2.2rem; }
+  .obsidian-card { padding: 40px 20px; width: 85%; margin-bottom: 18vh; }
+  .shimmer-text { font-size: 3.5rem; }
+  .letter-body p { font-size: 1.1rem; }
+  .highlight-text .word-span { font-size: 1.3rem; }
+  .external-buttons { flex-direction: column; align-items: center; gap: 15px; bottom: 4%; }
+  .external-buttons button { width: 100%; max-width: 280px; padding: 15px 40px; }
+  .forgive-msg { font-size: 2rem; white-space: normal; padding: 0 20px; }
+  .forgive-msg.big-msg { font-size: 4rem; }
+  .finale-card { padding: 40px 25px; }
+  .finale-title { font-size: 3.5rem; }
+  .finale-body { font-size: 1.2rem; }
+  .highlight-final { font-size: 1.8rem; }
+  .gussa-title { font-size: 3.5rem; }
+  .gussa-subtitle { font-size: 1.4rem; }
+}

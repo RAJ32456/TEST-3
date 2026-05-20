@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Timeline 📖</title>
+  <link rel="stylesheet" href="../../global.css?v=2">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+
+  <!-- Premium Romantic Background with Floating Orbs -->
+  <div class="scene-background">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+  </div>
+
+  <!-- Realistic Falling Rose Petals Container -->
+  <div id="petals-container"></div>
+
+  <div class="timeline-container">
+    
+    <div class="timeline-header-area">
+      <h1 class="timeline-title">Hamari Khoobsurat Yaadein ✨</h1>
+      <p class="timeline-subtitle">Swipe karo ya cards pe click karke apne safar ko yaad karo...</p>
+    </div>
+
+    <!-- 3D Cover Flow Carousel -->
+    <div class="carousel-area" id="carousel-area">
+      <!-- Cards will be injected by JavaScript -->
+    </div>
+
+    <!-- Carousel Navigation Controls -->
+    <div class="carousel-controls">
+      <button class="nav-btn prev-btn" id="prev-btn">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>
+      </button>
+      <div class="progress-dots" id="progress-dots">
+        <!-- Dots injected via JS -->
+      </div>
+      <button class="nav-btn next-btn" id="next-btn">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+      </button>
+    </div>
+
+    <!-- Final Surprise Button (Hidden until last card) -->
+    <div class="action-footer" id="next-action">
+      <button class="surprise-btn" id="anniversary-btn">
+        <span class="btn-text">Ek Aakhri Surprise Kholo 🎁</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script src="script.js?v=6"></script>
+</body>
+</html>

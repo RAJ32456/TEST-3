@@ -1,0 +1,435 @@
+/* Ultra Premium Sorry Scene CSS - Mobile First Sequential Layout */
+
+.premium-sorry-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Deep Ambient Spotlight */
+.ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80vw;
+  height: 80vh;
+  background: radial-gradient(circle, var(--theme-accent-glow) 0%, transparent 60%);
+  filter: blur(60px);
+  z-index: -1;
+  animation: breatheAmbient 6s ease-in-out infinite alternate;
+}
+
+@keyframes breatheAmbient {
+  0% { opacity: 0.15; transform: translate(-50%, -50%) scale(0.9); }
+  100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* Background Memory Wisps */
+.memory-wisp {
+  position: absolute;
+  font-family: var(--font-handwritten);
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.15);
+  filter: blur(3px);
+  animation: floatWisp 8s ease-in-out infinite;
+  z-index: 0;
+  user-select: none;
+}
+.wisp-1 { top: 15%; left: 10%; animation-delay: 0s; }
+.wisp-2 { bottom: 20%; right: 15%; animation-delay: 2s; }
+.wisp-3 { top: 25%; right: 20%; animation-delay: 4s; }
+
+@keyframes floatWisp {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.15; }
+  50% { transform: translateY(-30px) translateX(15px); opacity: 0.3; }
+}
+
+/* --- PHASE 1: HEART INTERACTION AREA --- */
+.heart-interaction-area {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  cursor: pointer;
+  width: 100%;
+  transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.kintsugi-heart {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  animation: heartbeat 2s infinite;
+  transition: transform 1.2s ease;
+}
+
+.heart-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.heart-half {
+  transition: transform 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: 100px 170px;
+}
+
+/* Broken State */
+.left-half { transform: translateX(-15px) rotate(-8deg); }
+.right-half { transform: translateX(15px) rotate(8deg); }
+
+.golden-crack {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  transition: stroke-dashoffset 2s ease-out;
+  opacity: 0;
+}
+
+/* Mended State */
+.kintsugi-heart.mended .left-half { transform: translateX(0) rotate(0); }
+.kintsugi-heart.mended .right-half { transform: translateX(0) rotate(0); }
+.kintsugi-heart.mended .golden-crack {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0.5s;
+}
+.kintsugi-heart.mended {
+  animation: heartbeat-fast 1.5s infinite;
+  filter: drop-shadow(0 0 40px var(--theme-accent));
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.05); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.03); }
+  60% { transform: scale(1); }
+}
+@keyframes heartbeat-fast {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.05); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.03); }
+  80% { transform: scale(1); }
+}
+
+.interaction-hint {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 2px;
+  margin-top: 30px;
+  text-transform: uppercase;
+  text-align: center;
+  animation: pulseHint 2s infinite;
+  transition: opacity 0.5s ease;
+}
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; color: var(--theme-text-secondary); }
+}
+
+/* --- STATE CHANGE: LETTER REVEALED --- */
+.premium-sorry-container.letter-revealed .heart-interaction-area {
+  top: 15%; 
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+.premium-sorry-container.letter-revealed .interaction-hint {
+  opacity: 0 !important; 
+  pointer-events: none;
+}
+
+/* --- PHASE 2: LETTER SEQUENCE AREA --- */
+.letter-sequence-area {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 5;
+}
+
+.premium-sorry-container.letter-revealed .letter-sequence-area {
+  opacity: 1;
+  top: 55%;
+  pointer-events: auto;
+}
+
+/* Shimmering Greeting Text */
+.letter-greeting {
+  font-family: var(--font-handwritten);
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px var(--theme-accent-glow);
+  
+  /* Animated Gradient Shine */
+  background: linear-gradient(90deg, #fff 0%, var(--theme-text-secondary) 50%, #fff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shineGreeting 4s linear infinite;
+}
+
+@keyframes shineGreeting {
+  to { background-position: 200% center; }
+}
+
+/* Body Text Container */
+.letter-content {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  min-height: 150px; 
+  margin-bottom: 30px;
+}
+
+/* Premium Glowing Character Animation */
+.char-span {
+  display: inline-block;
+  opacity: 0;
+  animation: glowInChar 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes glowInChar {
+  0% { 
+    opacity: 0; 
+    filter: blur(4px); 
+    transform: translateY(5px); 
+    color: var(--theme-accent); 
+    text-shadow: 0 0 15px var(--theme-accent-glow); 
+  }
+  100% { 
+    opacity: 1; 
+    filter: blur(0); 
+    transform: translateY(0); 
+    color: inherit; 
+    text-shadow: 0 1px 5px rgba(0,0,0,0.5); 
+  }
+}
+
+/* --- MAGICAL ORB BUTTONS --- */
+.action-buttons {
+  display: flex;
+  flex-direction: column; /* Stacked naturally */
+  gap: 20px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+}
+.action-buttons.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.magical-btn {
+  position: relative;
+  width: 90%;
+  max-width: 320px;
+  height: 55px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30px;
+}
+
+/* The Forgive Button - A vessel containing a moving light */
+.forgive-btn {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 10px 30px rgba(0,0,0,0.5);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+}
+
+.forgive-btn .orb-glow {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, var(--theme-accent) 0%, transparent 70%);
+  border-radius: 50%;
+  top: -30px;
+  left: -50px;
+  filter: blur(15px);
+  animation: orbFloat 3s infinite alternate ease-in-out;
+  z-index: 1;
+  opacity: 0.8;
+}
+
+@keyframes orbFloat {
+  0% { transform: translateX(0) scale(1); }
+  100% { transform: translateX(250px) scale(1.3); }
+}
+
+.forgive-btn .btn-text {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  letter-spacing: 1.5px;
+  font-weight: 500;
+  text-shadow: 0 1px 5px rgba(0,0,0,0.8);
+  transition: color 0.3s;
+}
+
+.forgive-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 15px 40px var(--theme-accent-glow);
+}
+
+.forgive-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* The Angry Button - Minimalist, ghostly */
+.angry-btn {
+  height: auto;
+  padding: 5px 20px;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+  width: auto;
+}
+
+.angry-btn .btn-text {
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-bottom: 1px dashed rgba(255,255,255,0.4);
+  padding-bottom: 3px;
+  font-weight: 300;
+}
+
+.angry-btn:hover {
+  opacity: 1;
+}
+
+/* Success state for forgive btn */
+.forgive-btn.success .orb-glow {
+  width: 400px;
+  height: 400px;
+  top: -175px;
+  left: -50px;
+  background: radial-gradient(circle, #fff 0%, var(--theme-accent) 40%, transparent 70%);
+  animation: orbBurst 1.5s forwards;
+}
+
+@keyframes orbBurst {
+  to { transform: translateX(50px) scale(1); opacity: 1; }
+}
+
+.forgive-btn.success .btn-text {
+  color: #000;
+  text-shadow: none;
+  font-weight: bold;
+}
+
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 100;
+}
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.premium-modal {
+  background: linear-gradient(145deg, rgba(20, 10, 25, 0.9), rgba(0, 0, 0, 0.95));
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 40px 30px;
+  border-radius: 25px;
+  max-width: 450px;
+  width: 90%;
+  text-align: center;
+  transform: scale(0.9);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+}
+.modal-overlay.active .premium-modal {
+  transform: scale(1);
+}
+.premium-modal h3 {
+  font-family: var(--font-title);
+  color: var(--theme-text-primary);
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+.premium-modal p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+.modal-close-btn {
+  margin-top: 25px;
+}
+
+/* Mobile Responsiveness tweaks */
+@media (max-width: 768px) {
+  .premium-sorry-container.letter-revealed .heart-interaction-area {
+    top: 12%;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  .premium-sorry-container.letter-revealed .letter-sequence-area {
+    top: 53%; 
+  }
+  .letter-greeting {
+    font-size: 2.3rem;
+  }
+  .letter-content {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    min-height: 180px; 
+  }
+  .action-buttons {
+    gap: 15px;
+  }
+  .magical-btn {
+    width: 100%;
+  }
+}

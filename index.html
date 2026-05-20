@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="romantic">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Before you leave... Please read this ❤️</title>
+  <link rel="stylesheet" href="global.css?v=2">
+  
+  <style>
+    /* Shell Specific CSS */
+    :root { --header-h: 60px; }
+    #shell-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--theme-bg);
+    }
+
+    /* Double Canvas Layers */
+    #shell-bg-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #shell-trail-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9;
+      pointer-events: none;
+    }
+
+    /* Borderless transparent Iframe - sits below header widgets */
+    #shell-iframe {
+      position: absolute;
+      top: var(--header-h);
+      left: 0;
+      width: 100%;
+      height: calc(100% - var(--header-h));
+      border: none;
+      background: transparent;
+      z-index: 10;
+      transition: filter 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* Cinematic defocus blur transition */
+    #shell-iframe.defocus {
+      filter: blur(25px) brightness(0.3);
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    /* Shell Widgets (Float over Iframe) */
+    .shell-widget {
+      position: absolute;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 50px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .shell-widget:hover {
+      background: rgba(0, 0, 0, 0.4);
+      border-color: var(--theme-accent);
+      box-shadow: 0 4px 25px var(--theme-accent-glow);
+      transform: translateY(-2px);
+    }
+
+    /* Audio Widget */
+    #music-widget {
+      top: 12px;
+      right: 12px;
+      cursor: pointer;
+    }
+
+    #widget-vinyl {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #111;
+      border: 2px solid var(--theme-accent);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px var(--theme-accent-glow);
+    }
+
+    #widget-vinyl::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--theme-bg);
+      border-radius: 50%;
+      border: 1px solid var(--theme-accent);
+    }
+
+    .vinyl-spinning {
+      animation: spin-slow 4s linear infinite;
+    }
+
+    /* Sound waves animation */
+    .sound-waves {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 15px;
+    }
+
+    .sound-wave-bar {
+      width: 2px;
+      height: 3px;
+      background: var(--theme-accent);
+      border-radius: 2px;
+      transition: height 0.1s ease;
+    }
+
+    .playing .sound-wave-bar {
+      animation: bounce-wave 1.2s ease-in-out infinite alternate;
+    }
+
+    .playing .sound-wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .playing .sound-wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .playing .sound-wave-bar:nth-child(4) { animation-delay: 0.45s; }
+
+    @keyframes bounce-wave {
+      0% { height: 3px; }
+      100% { height: 16px; }
+    }
+
+    /* Theme Switcher Widget */
+    #theme-widget {
+      top: 12px;
+      left: 12px;
+      gap: 10px;
+    }
+
+    /* Mobile adjustments for widgets */
+    @media (max-width: 768px) {
+      :root { --header-h: 50px; }
+      .shell-widget { padding: 6px 10px; gap: 8px; }
+      #music-widget { top: 8px; right: 8px; }
+      #theme-widget { top: 8px; left: 8px; gap: 8px; }
+      .theme-orb { width: 14px; height: 14px; }
+      #widget-vinyl { width: 26px; height: 26px; }
+      .sound-waves { height: 12px; }
+      .sound-wave-bar { width: 2px; }
+    }
+
+    .theme-orb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .theme-orb:hover {
+      transform: scale(1.3);
+    }
+
+    .theme-orb.active {
+      border-color: #fff;
+      box-shadow: 0 0 10px #fff;
+    }
+
+    .orb-romantic { background: #ff4d8d; }
+    .orb-luxury { background: #d4af37; }
+    .orb-lavender { background: #b388ff; }
+  </style>
+</head>
+<body>
+
+  <div id="shell-wrapper">
+    <!-- Double Layer Canvas (Z-Index 1 & 9999) -->
+    <canvas id="shell-bg-canvas"></canvas>
+    <canvas id="shell-trail-canvas"></canvas>
+
+    <!-- Theme Switcher Panel -->
+    <div id="theme-widget" class="shell-widget">
+      <div class="theme-orb orb-romantic active" onclick="setTheme('romantic')" title="Soft Romantic"></div>
+      <div class="theme-orb orb-luxury" onclick="setTheme('luxury-gold')" title="Luxury Gold"></div>
+      <div class="theme-orb orb-lavender" onclick="setTheme('cute-lavender')" title="Cute Lavender"></div>
+    </div>
+
+    <!-- Continuous Audio Controller -->
+    <div id="music-widget" class="shell-widget" onclick="toggleWidgetMusic()" title="Play / Pause Background Track">
+      <div id="widget-vinyl"></div>
+      <div id="widget-waves" class="sound-waves">
+        <span class="sound-wave-bar"></span>
+        <span class="sound-wave-bar"></span>
+        <span class="sound-wave-bar"></span>
+        <span class="sound-wave-bar"></span>
+      </div>
+    </div>
+
+    <!-- Borderless Transparent Iframe -->
+    <iframe id="shell-iframe" src="pages/0-headphones/index.html?v=2"></iframe>
+  </div>
+
+  <!-- Global HTML5 Audio Element -->
+  <audio id="shell-audio" loop preload="auto">
+    <source src="assets/music/Ishq wala love instrumental.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="global.js?v=2"></script>
+  <script>
+    // Local widget functions
+    function toggleWidgetMusic() {
+      const audio = document.getElementById('shell-audio');
+      if (audio.paused) {
+        window.playMusic();
+        updateAudioWidget(true);
+      } else {
+        window.pauseMusic();
+        updateAudioWidget(false);
+      }
+    }
+
+    function updateAudioWidget(isPlaying) {
+      const vinyl = document.getElementById('widget-vinyl');
+      const waves = document.getElementById('widget-waves');
+      
+      if (isPlaying) {
+        vinyl.classList.add('vinyl-spinning');
+        waves.classList.add('playing');
+      } else {
+        vinyl.classList.remove('vinyl-spinning');
+        waves.classList.remove('playing');
+      }
+    }
+
+    // Capture events from audio element to update widget automatically
+    const audio = document.getElementById('shell-audio');
+    audio.addEventListener('play', () => updateAudioWidget(true));
+    audio.addEventListener('pause', () => updateAudioWidget(false));
+
+    // Handle global clicks to trigger orb active states
+    const orbs = document.querySelectorAll('.theme-orb');
+    orbs.forEach(orb => {
+      orb.addEventListener('click', () => {
+        orbs.forEach(o => o.classList.remove('active'));
+        orb.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

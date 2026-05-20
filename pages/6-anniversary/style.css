@@ -1,0 +1,355 @@
+/* Ultra Premium Cinematic Proposal Anniversary CSS */
+
+body, html {
+  background: #080205 !important;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── MIND-BLOWING COSMIC SEAL ENTRY ─────────────────────────────────────── */
+
+.cosmic-seal {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100%;
+  background: radial-gradient(circle at center, #1f0717 0%, #05010a 100%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: opacity 0.5s ease;
+}
+
+.magical-lock {
+  position: relative;
+  width: 180px; height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 1s cubic-bezier(0.8, 0, 0.2, 1);
+}
+
+/* Base states for magical rings */
+.magic-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+.circle-1 {
+  width: 100%; height: 100%;
+  border-top: 3px solid #ffd700;
+  border-bottom: 3px solid rgba(255, 100, 180, 0.8);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  animation: spinSlow 6s linear infinite;
+}
+
+.circle-2 {
+  width: 75%; height: 75%;
+  border-left: 3px solid #ff007f;
+  border-right: 3px solid #ffd700;
+  box-shadow: 0 0 20px rgba(255, 0, 127, 0.4);
+  animation: spinReverse 4s linear infinite;
+}
+
+.circle-3 {
+  width: 55%; height: 55%;
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+  animation: spinSlow 8s linear infinite;
+}
+
+.golden-ring-core {
+  width: 35%; height: 35%;
+  border-radius: 50%;
+  border: 4px solid #ffd700;
+  box-shadow: 0 0 40px #ffd700, inset 0 0 20px #ffd700;
+  background: rgba(255, 215, 0, 0.1);
+  animation: pulseCore 2s ease-in-out infinite alternate;
+}
+
+/* Overdrive state (Right before blast) */
+.magical-lock.overdrive .circle-1 { animation: spinSlow 0.5s linear infinite; border-width: 5px; box-shadow: 0 0 50px #ffd700; }
+.magical-lock.overdrive .circle-2 { animation: spinReverse 0.3s linear infinite; border-width: 5px; box-shadow: 0 0 50px #ff007f; }
+.magical-lock.overdrive .golden-ring-core { transform: scale(1.5); box-shadow: 0 0 100px #ffd700, inset 0 0 50px #fff; background: #fff; }
+
+@keyframes spinSlow { 100% { transform: rotate(360deg); } }
+@keyframes spinReverse { 100% { transform: rotate(-360deg); } }
+@keyframes pulseCore {
+  0% { transform: scale(0.9); box-shadow: 0 0 20px #ffd700, inset 0 0 10px #ffd700; }
+  100% { transform: scale(1.1); box-shadow: 0 0 50px #ffd700, inset 0 0 30px #fff; }
+}
+
+.seal-text {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  margin-top: 50px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffd700, #ff99cc, #fff, #ffd700);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shineText 3s linear infinite;
+  transition: opacity 0.5s ease;
+}
+@keyframes shineText { to { background-position: 300% center; } }
+
+/* The Shockwave Blast */
+.blinding-flash {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 100px 50px #fff, 0 0 300px 150px #ff99cc;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.blinding-flash.explode {
+  animation: shockwaveBlast 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes shockwaveBlast {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  30% { transform: translate(-50%, -50%) scale(150); opacity: 1; } /* Entire screen is white */
+  100% { transform: translate(-50%, -50%) scale(250); opacity: 0; }
+}
+
+
+/* ─── AMBIENT BACKGROUND ─────────────────────────────────────────────────── */
+
+.ambient-bg {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at 50% 60%, #301025 0%, #05010a 100%);
+  opacity: 0;
+  transition: opacity 4s ease;
+  z-index: -10;
+}
+.ambient-bg.show { opacity: 1; }
+
+.spotlight-floor {
+  position: fixed;
+  bottom: -20vh; left: 0; width: 100%; height: 50vh;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 100, 180, 0.15) 0%, transparent 70%);
+  z-index: -9;
+  pointer-events: none;
+}
+
+#fireworks-canvas {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -5;
+  pointer-events: none;
+}
+
+#particles-container {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+.floating-particle, .floating-heart {
+  position: absolute;
+  opacity: 0;
+  animation: floatUp linear forwards;
+}
+.floating-particle { border-radius: 50%; }
+
+@keyframes floatUp {
+  0% { transform: translateY(50px) scale(0.5) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(-200px) scale(1.5) rotate(45deg); opacity: 0; }
+}
+
+.anniversary-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 30px 20px;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+/* ─── HEADER ─────────────────────────────────────────────────────────────── */
+
+.anniversary-header {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 2s ease;
+}
+.anniversary-header.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.anniversary-title {
+  font-family: var(--font-handwritten);
+  font-size: 3.5rem;
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(255, 100, 180, 0.8);
+  background: linear-gradient(90deg, #fff, #ffb3d9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.anniversary-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 5px;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* ─── PHOTOREALISTIC 3D ART FRAME ────────────────────────────────────────── */
+
+.art-frame {
+  width: 100%;
+  max-width: 800px; 
+  aspect-ratio: 16 / 9;
+  margin: 10px 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(255, 100, 180, 0.25), 0 0 20px rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #000;
+  perspective: 1200px; /* Enable 3D depth */
+}
+
+.image-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: subtleBreathe 6s ease-in-out infinite; 
+}
+
+@keyframes subtleBreathe {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.02) translateY(-3px); } 
+}
+
+.cinematic-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  /* Extreme 3D Blur-to-Focus start state */
+  transform: scale(2) rotateX(20deg) rotateY(-15deg) translateZ(-300px);
+  filter: blur(40px) brightness(3) contrast(1.5);
+  transition: opacity 3s ease, transform 4s cubic-bezier(0.15, 1, 0.3, 1), filter 4s cubic-bezier(0.15, 1, 0.3, 1);
+}
+
+/* The majestic snap into focus */
+.cinematic-image.show {
+  opacity: 1;
+  transform: scale(1) rotateX(0deg) rotateY(0deg) translateZ(0);
+  filter: blur(0px) brightness(1) contrast(1);
+}
+
+.image-glow-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at center, transparent 40%, rgba(8, 2, 5, 0.9) 100%);
+  pointer-events: none;
+}
+
+/* ─── PROMISE TEXT ───────────────────────────────────────────────────────── */
+
+.message-box {
+  text-align: center;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  max-width: 600px;
+  z-index: 10;
+}
+
+.promise-text {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  color: #fff;
+  line-height: 1.5;
+  text-shadow: 0 2px 10px rgba(255, 100, 180, 0.6);
+  margin: 0;
+}
+
+.promise-word {
+  opacity: 0;
+  display: inline-block;
+  transform: translateY(15px) scale(0.9);
+  filter: blur(5px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.6s ease;
+}
+.promise-word.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0px);
+}
+
+/* ─── FOOTER BUTTON ──────────────────────────────────────────────────────── */
+
+.anniversary-footer {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+  pointer-events: none;
+  margin-bottom: 10px;
+  z-index: 10;
+}
+.anniversary-footer.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.premium-btn {
+  background: linear-gradient(135deg, rgba(255, 0, 127, 0.8), rgba(209, 0, 74, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 16px 45px;
+  border-radius: 50px;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  box-shadow: 0 10px 30px rgba(255, 0, 127, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.premium-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 40px rgba(255, 0, 127, 0.7);
+}
+.premium-btn:active { transform: scale(0.95); }
+
+/* ─── MOBILE RESPONSIVENESS ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .anniversary-title { font-size: 2.5rem; }
+  .anniversary-subtitle { font-size: 0.95rem; }
+  .art-frame { aspect-ratio: 4/3; }
+  .promise-text { font-size: 1.15rem; }
+  .seal-text { font-size: 1.1rem; }
+  .magical-lock { transform: scale(0.8); }
+}

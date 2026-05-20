@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time With You</title>
+  <link rel="stylesheet" href="../../global.css">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+  <!-- Epic Cosmic Nebula Background -->
+  <div class="cosmic-bg">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <div class="timer-container">
+    
+    <div class="header-text">
+      <h2>Every Second With You... ⏳</h2>
+      <p>Calculating our time together in this universe</p>
+    </div>
+
+    <!-- The Mind-Blowing Time Portal -->
+    <div class="time-portal-wrapper">
+      <div class="time-portal" id="time-portal">
+        
+        <!-- Glowing Arc Reactor Rings -->
+        <svg class="portal-rings" viewBox="0 0 500 500">
+          <!-- Hour Ring (Inner) -->
+          <circle cx="250" cy="250" r="180" class="ring-track"/>
+          <circle cx="250" cy="250" r="180" class="ring-progress hour-ring" id="hour-ring"/>
+          
+          <!-- Minute Ring (Middle) -->
+          <circle cx="250" cy="250" r="210" class="ring-track"/>
+          <circle cx="250" cy="250" r="210" class="ring-progress min-ring" id="min-ring"/>
+          
+          <!-- Second Ring (Outer) -->
+          <circle cx="250" cy="250" r="240" class="ring-track"/>
+          <circle cx="250" cy="250" r="240" class="ring-progress sec-ring" id="sec-ring"/>
+        </svg>
+
+        <!-- The Holographic Core Text -->
+        <div class="portal-core">
+          <div class="days-wrapper">
+            <span class="days-val" id="days-val">0</span>
+          </div>
+          <div class="days-label">DAYS TOGETHER</div>
+          
+          <div class="sub-time">
+            <div class="time-block"><span class="val" id="hours-val">00</span><span class="lbl">HRS</span></div>
+            <span class="dot">•</span>
+            <div class="time-block"><span class="val" id="mins-val">00</span><span class="lbl">MIN</span></div>
+            <span class="dot">•</span>
+            <div class="time-block"><span class="val" id="secs-val">00</span><span class="lbl">SEC</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-text">
+      <p class="romantic-quote">"And I still choose you, in every universe..."</p>
+      <button class="premium-btn outline-btn" id="reasons-btn">
+        <span class="btn-text">Next Page 💖</span>
+        <div class="btn-glow"></div>
+      </button>
+    </div>
+
+  </div>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>

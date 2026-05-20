@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aashiq Tera - For You</title>
+  <link rel="stylesheet" href="../../global.css">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+  <!-- Premium Click-to-Unlock Audio Overlay -->
+  <div class="audio-gate-overlay" id="audio-gate-overlay">
+    <div class="gate-content">
+      <div class="gate-icon-pulse">
+        <span class="gate-icon">🎵</span>
+        <div class="pulse-ring ring1"></div>
+        <div class="pulse-ring ring2"></div>
+      </div>
+      <h2 class="gate-title">Hamara Favorite Song...</h2>
+      <p class="gate-subtitle">Let's listen to the melody of our memories together. Please unmute or wear headphones 🎧</p>
+      <button class="gate-btn" id="gate-start-btn">
+        <span class="gate-btn-shine"></span>
+        <span class="gate-btn-text">Gana Chalao Aur Suno 💕</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- HTML5 Audio Element for Local Aashiq Tera -->
+  <audio id="lyric-audio" src="../../assets/music/aashiq_tera.mp3" preload="auto"></audio>
+
+  <!-- Floating Music Notes Particles -->
+  <div class="notes-container" id="notes-container"></div>
+
+  <!-- Sequential Intro Dialogue Container -->
+  <div class="intro-container" id="intro-container">
+    <div class="intro-particles" id="intro-particles"></div>
+    <p class="intro-text" id="intro-1">Dekha kitni beautiful hamari memories hain... ❤️</p>
+    <p class="intro-text" id="intro-2">Accha, abhi tak tumhara gussa shant nahi hua? 🥺</p>
+    <p class="intro-text" id="intro-3">Toh chalo ab wo gaana sunte hain jo hamara favorite tha...</p>
+    <p class="intro-text" id="intro-4">Shayad isse sunke tumhara man thoda sahi ho jaye 🎶</p>
+  </div>
+
+  <!-- The Ultra Premium Lyric Player Container -->
+  <div class="player-container" id="player-container">
+    
+    <!-- Premium Animated Mesh Background -->
+    <div class="mesh-bg">
+      <div class="mesh-blob blob-1"></div>
+      <div class="mesh-blob blob-2"></div>
+      <div class="mesh-blob blob-3"></div>
+      <div class="mesh-blob blob-4"></div>
+      <div class="glass-overlay"></div>
+    </div>
+
+    <!-- Vinyl Record Animation -->
+    <div class="vinyl-record" id="vinyl-record" title="Click to Play/Pause">
+      <div class="vinyl-groove"></div>
+      <div class="vinyl-label" id="vinyl-label-center">
+        <span class="vinyl-icon" id="vinyl-status-icon">🎵</span>
+      </div>
+      <div class="vinyl-pause-overlay" id="vinyl-pause-overlay">
+        <span>PAUSED</span>
+      </div>
+    </div>
+
+    <!-- The Lyrics Sync UI -->
+    <div class="lyrics-ui">
+      <div class="song-header">
+        <div class="equalizer-bars" id="eq-bars">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <h1 class="song-title">Aashiq Tera</h1>
+        <p class="song-artist">Hamara Favorite Song</p>
+        
+        <!-- Interactive Player Control Info -->
+        <div class="now-playing-line">
+          <div class="np-dot" id="np-status-dot"></div>
+          <span id="playing-status-text">Now Playing</span>
+        </div>
+      </div>
+
+      <div class="lyrics-scroll-window">
+        <div class="lyrics-track" id="lyrics-track">
+          <!-- Lyrics lines injected dynamically via JS -->
+        </div>
+      </div>
+      
+      <!-- Ultra Premium Next Button -->
+      <div class="final-btn-area" id="next-btn-area" style="opacity: 0; pointer-events: none; transition: all 2s cubic-bezier(0.2, 1, 0.3, 1); transform: translateY(40px) scale(0.8);">
+        <div class="final-btn-glow-ring"></div>
+        <button class="final-btn" id="next-btn">
+          <span class="final-btn-shine"></span>
+          <span class="final-btn-text">Ek Aakhri Baat... 💌</span>
+        </button>
+        <p class="final-btn-hint">Zara ruko... kuch kehna hai 💕</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>

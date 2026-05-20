@@ -1,0 +1,289 @@
+/* Fully Premium Headphones Scene */
+.premium-headphones-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Central Light Flare */
+.light-flare {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, var(--theme-accent-glow) 0%, transparent 50%);
+  filter: blur(60px);
+  z-index: 0;
+  animation: pulseFlare 4s ease-in-out infinite alternate;
+}
+
+@keyframes pulseFlare {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.3; }
+  100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+}
+
+/* 3D Orbits */
+.orbit-container {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  perspective: 1000px; /* Enable 3D space */
+  z-index: 2;
+  opacity: 0;
+  animation: revealUp 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform-style: preserve-3d;
+}
+
+/* Add a glowing dot to each orbit to look like a scanner */
+.orbit::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--theme-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px 2px var(--theme-accent);
+}
+
+.orbit-1 {
+  width: 130px;
+  height: 130px;
+  margin-top: -65px;
+  margin-left: -65px;
+  animation: spin3D_1 8s linear infinite;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.orbit-2 {
+  width: 190px;
+  height: 190px;
+  margin-top: -95px;
+  margin-left: -95px;
+  animation: spin3D_2 12s linear infinite reverse;
+  border-color: var(--theme-glass-border);
+}
+
+.orbit-3 {
+  width: 260px;
+  height: 260px;
+  margin-top: -130px;
+  margin-left: -130px;
+  animation: spin3D_3 15s linear infinite;
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+@keyframes spin3D_1 {
+  0% { transform: rotateX(65deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(65deg) rotateY(0deg) rotateZ(360deg); }
+}
+@keyframes spin3D_2 {
+  0% { transform: rotateX(45deg) rotateY(30deg) rotateZ(0deg); }
+  100% { transform: rotateX(45deg) rotateY(30deg) rotateZ(360deg); }
+}
+@keyframes spin3D_3 {
+  0% { transform: rotateX(75deg) rotateY(-20deg) rotateZ(0deg); }
+  100% { transform: rotateX(75deg) rotateY(-20deg) rotateZ(360deg); }
+}
+
+/* Headphone Centerpiece */
+.headphone-center {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.05);
+  z-index: 10;
+}
+
+.headphone-center::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 25px var(--theme-accent-glow);
+  z-index: -1;
+  animation: breatheGlow 2.5s infinite alternate;
+}
+
+@keyframes breatheGlow {
+  0% { opacity: 0.4; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.15); }
+}
+
+.headphone-svg {
+  width: 40px;
+  height: 40px;
+  stroke: #fff;
+  color: var(--theme-accent);
+  filter: drop-shadow(0 0 8px var(--theme-accent));
+}
+
+.floating {
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Text Animations */
+.text-section {
+  text-align: center;
+  margin-top: 20px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Shimmering Text Effect */
+.premium-title {
+  font-family: var(--font-title);
+  font-size: 2.2rem;
+  letter-spacing: 5px;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  
+  /* Gradient text */
+  background: linear-gradient(90deg, #555, #fff, var(--theme-text-secondary), #fff, #555);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  /* Initial hidden state */
+  opacity: 0;
+  transform: translateY(20px);
+  
+  /* Reveal then shine */
+  animation: revealUp 1.2s forwards 0.5s, shineText 4s linear infinite 1.5s;
+}
+
+@keyframes shineText {
+  to { background-position: 200% center; }
+}
+
+.premium-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.8;
+  letter-spacing: 1px;
+}
+
+/* Word Animation Spans */
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(15px);
+  filter: blur(8px);
+  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  margin-right: 4px;
+}
+
+.word.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+/* Button */
+.btn-wrapper {
+  margin-top: 50px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: revealUp 1.2s forwards 3s; /* Appears after words finish */
+  z-index: 2;
+}
+
+.premium-btn {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 15px 45px;
+  border-radius: 50px;
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  transition: all 0.4s ease;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+}
+
+.premium-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 25px var(--theme-accent-glow), inset 0 0 10px rgba(255,255,255,0.1);
+  transform: translateY(-3px);
+}
+
+.btn-glow {
+  position: absolute;
+  top: 0; left: 0;
+  width: 60px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  transform: skewX(-20deg) translateX(-150px);
+  animation: btnSweep 3.5s infinite 2s;
+}
+
+@keyframes btnSweep {
+  0% { transform: skewX(-20deg) translateX(-150px); }
+  25%, 100% { transform: skewX(-20deg) translateX(300px); }
+}
+
+@keyframes revealUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── MOBILE RESPONSIVENESS ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .premium-headphones-container { height: 100%; }
+  .orbit-container { width: 180px; height: 180px; margin-bottom: 20px; }
+  .orbit-1 { width: 90px; height: 90px; margin-top: -45px; margin-left: -45px; }
+  .orbit-2 { width: 140px; height: 140px; margin-top: -70px; margin-left: -70px; }
+  .orbit-3 { width: 190px; height: 190px; margin-top: -95px; margin-left: -95px; }
+  .headphone-center { width: 65px; height: 65px; }
+  .headphone-svg { width: 30px; height: 30px; }
+  .premium-title { font-size: 1.5rem; letter-spacing: 3px; margin-bottom: 15px; }
+  .premium-subtitle { font-size: 0.95rem; line-height: 1.6; }
+  .btn-wrapper { margin-top: 30px; }
+  .premium-btn { padding: 12px 35px; font-size: 0.95rem; }
+  .text-section { margin-top: 10px; }
+}
